@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Раскрой профиля — эффективность</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">⌁</span><span>CutWise</span></a>
+      <div class="topbar-note"><span class="status-dot"></span>Расчёт в браузере</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Оптимизация материала</p>
+        <h1>Точный раскрой.<br><em>Меньше отходов.</em></h1>
+        <p class="hero-copy">Рассчитайте, как эффективнее распилить металлический профиль на нужные детали — с учётом ширины реза.</p>
+      </div>
+      <div class="hero-badge"><span>01</span><span>Раскрой профиля</span></div>
+    </section>
+
+    <section class="workspace">
+      <form class="card setup-card" id="cut-form">
+        <div class="card-heading"><div><p class="section-kicker">Исходные данные</p><h2>Параметры заготовки</h2></div><span class="step">01</span></div>
+        <div class="form-grid">
+          <label class="field"><span>Длина заготовки</span><div class="input-with-unit"><input id="stock-length" type="number" min="1" step="1" value="6000" required><b>мм</b></div></label>
+          <label class="field"><span>Количество заготовок</span><div class="input-with-unit"><input id="stock-quantity" type="number" min="1" step="1" value="10" required><b>шт</b></div></label>
+          <label class="field"><span>Ширина реза (пропил)</span><div class="input-with-unit"><input id="kerf" type="number" min="0" step="0.1" value="3" required><b>мм</b></div></label>
+        </div>
+
+        <div class="divider"></div>
+        <div class="card-heading details-heading"><div><p class="section-kicker">Задание</p><h2>Нужные детали</h2></div><button class="button button-ghost" id="add-detail" type="button">＋ Добавить деталь</button></div>
+        <div class="detail-table-head"><span>Наименование</span><span>Длина детали</span><span>Количество</span><span></span></div>
+        <div id="details-list"></div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Рассчитать раскрой <span>→</span></button><button class="button button-text" id="reset-form" type="button">Сбросить</button></div>
+        <p class="error" id="error-message" role="alert"></p>
+      </form>
+
+      <aside class="card tips-card">
+        <div class="tips-icon">✦</div>
+        <p class="section-kicker">Как это работает</p>
+        <h3>Соберём детали<br>в самые плотные ряды</h3>
+        <p>Алгоритм сначала размещает длинные детали, а затем заполняет оставшееся пространство короткими.</p>
+        <div class="tip-line"><span>⌗</span><span>Пропил учитывается между каждой парой деталей.</span></div>
+      </aside>
+    </section>
+
+    <section class="results" id="results" aria-live="polite">
+      <div class="results-heading"><div><p class="eyebrow">Результат расчёта</p><h2>Эффективность раскроя</h2></div><div class="result-meta" id="result-meta">—</div></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="cut-plan card">
+        <div class="cut-plan-heading"><div><p class="section-kicker">Визуальный план</p><h3>Схема раскроя заготовок</h3></div><div class="legend"><span><i class="legend-used"></i>Деталь</span><span><i class="legend-waste"></i>Остаток</span></div></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </section>
+    <footer><span>CutWise / Metal profile calculator</span><span>Все размеры в миллиметрах</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
